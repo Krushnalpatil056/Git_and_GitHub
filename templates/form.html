@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <p class="eyebrow">Flask + MongoDB Atlas</p>
+        <h1>Student Registration</h1>
+        <p class="intro">Submit your details to store them in MongoDB Atlas.</p>
+
+        {% if error %}
+        <div class="error">
+            <strong>Submission failed</strong>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/submit">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+            <label for="course">Course</label>
+            <select id="course" name="course" required>
+                <option value="" disabled selected>Select a course</option>
+                <option value="DevOps">DevOps</option>
+                <option value="Full Stack Development">Full Stack Development</option>
+                <option value="Data Science">Data Science</option>
+            </select>
+
+            <button type="submit">Submit Registration</button>
+        </form>
+
+        <a class="api-link" href="/api">View the /api JSON response</a>
+    </div>
+</body>
+</html>
