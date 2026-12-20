@@ -16,26 +16,26 @@
     "name": "Rohan Verma",
     "course": "Data Science",
     "duration_weeks": 20
-  }
+  },
 
   {
     "id": 5,
     "name": "Rohit Sharma",
     "course": "Data Science",
     "duration_weeks": 45
-  }
+  },
 
   {
     "id": 3,
     "name": "virat kolhi",
     "course": "AI",
     "duration_weeks": 18
-  }
+  },
 
   {
     "id": 3,
     "name": "ms dhoni",
     "course": "DevOps",
-    "duration_weeks": 07
+    "duration_weeks": 7
   }
 ]

@@ -14,6 +14,7 @@ mongo_uri = os.getenv("MONGO_URI")
 client = MongoClient(mongo_uri)
 db = client["flask_assignment"]
 collection = db["form_submissions"]
+todo_collection = db["todo_items"]
 
 
 # Route 1: Read data.json and return it as an API
@@ -62,6 +63,32 @@ def submit():
 @app.route("/success", methods=["GET"])
 def success():
     return render_template("success.html")
+
+# Route 5: To-Do page
+@app.route("/todo", methods=["GET"])
+def todo():
+    return render_template("todo.html")
+
+
+# Route 6: Submit To-Do item into MongoDB
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    data = request.get_json(silent=True) or request.form
+    item_name = (data.get("itemName") or "").strip()
+    item_description = (data.get("itemDescription") or "").strip()
+
+    if not item_name or not item_description:
+        return jsonify({"error": "itemName and itemDescription are required"}), 400
+
+    try:
+        todo_data = {
+            "itemName": item_name,
+            "itemDescription": item_description
+        }
+        result = todo_collection.insert_one(todo_data)
+        return jsonify({"message": "To-Do item saved", "id": str(result.inserted_id)}), 201
+    except Exception as e:
+        return jsonify({"error": f"Database error: {e}"}), 500
 
 
 if __name__ == "__main__":
